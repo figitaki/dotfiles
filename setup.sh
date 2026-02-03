@@ -70,8 +70,6 @@ install() {
 header "Installing dotfiles"
 
 install "zshrc"
-install "vimrc"
-install "hyper.js"
 install "tmux.theme"
 install "tmux.conf"
 install "config/ghostty"
