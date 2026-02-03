@@ -96,7 +96,8 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # pnpm
-export PNPM_HOME="/Users/figitaki/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
+[ -d "$PNPM_HOME" ] || export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -107,7 +108,7 @@ esac
 eval "$(zoxide init zsh)"
 
 # Haskell
-[ -f "/Users/figitaki/.ghcup/env" ] && . "/Users/figitaki/.ghcup/env" # ghcup-env
+[ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env" # ghcup-env
 
 # uv (python)
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
